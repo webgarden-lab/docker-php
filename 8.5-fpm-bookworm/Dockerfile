@@ -63,7 +63,7 @@ RUN echo "Install xDebug ..." \
 
 #REDIS
 RUN pecl install igbinary && docker-php-ext-enable igbinary
-RUN pecl install redis && docker-php-ext-enable redis
+RUN pecl install -D 'enable-redis-igbinary="yes"' redis && docker-php-ext-enable redis
 
 RUN apt-get autoremove -y \
     && apt-get clean \
